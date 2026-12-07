@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "io.github.shandrodan.dead-air",
+  "name": "Dead Air",
+  "version": "0.1.0",
+  "api_version": "27.14.0",
+  "description": "A radio you tune by hand with the wheel",
+  "author": "shandrodan",
+  "heap_size_kib": 512
+}
