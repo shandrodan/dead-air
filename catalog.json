@@ -12,5 +12,11 @@
   "back_screenshots": [
     "screenshots/catalog/back-1.png",
     "screenshots/catalog/back-2.png"
-  ]
+  ],
+  "controls": {
+    "start": "Mutes or unmutes the radio",
+    "encoder": "Tunes the radio, one position per step",
+    "ok": "Hold to jump to the next station",
+    "back": "Stops the sound and quits"
+  }
 }
