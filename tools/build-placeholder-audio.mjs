@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Placeholder audio only: no downloads, no real recordings. PROJECT.md says the real stations come later; this builds
-// two so the app can be tried: a synthesised tune, and one macOS `say` voice. Everything is raw 16-bit mono 44.1 kHz
+// two so the app can be tried: a synthesised tune, and one text to speech voice (Kokoro, Apache-2.0, see README). Everything is raw 16-bit mono 44.1 kHz
 // (spike 3: no other rate plays correctly) and cut into chunks of 172 half-buffers, 7.9877 s (spike 1).
 //
 //   node tools/build-placeholder-audio.mjs
@@ -93,13 +93,14 @@ function room(seconds) {
   return out;
 }
 
-/** One spoken placeholder: macOS `say`, so no real recording is used or needed. */
-function voice(text, seconds, voiceName = "Daniel") {
+/**
+ * One spoken placeholder, from a clip in tools/voice/. The clips are made with Kokoro (hexgrad/kokoro-82m, voice
+ * bm_daniel, Apache-2.0), so they can ship with the app. tools/voice/README.md has the exact text and settings.
+ */
+function voice(clip, seconds) {
   fs.mkdirSync(TMP, { recursive: true });
-  const aiff = path.join(TMP, "say.aiff");
-  const raw = path.join(TMP, "say.s16");
-  execFileSync("say", ["-v", voiceName, "-r", "140", "-o", aiff, text]);
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", aiff, "-ac", "1", "-ar", String(RATE), "-f", "s16le", "-acodec", "pcm_s16le", raw]);
+  const raw = path.join(TMP, "voice.s16");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(ROOT, "tools/voice", clip), "-ac", "1", "-ar", String(RATE), "-f", "s16le", "-acodec", "pcm_s16le", raw]);
   const buf = fs.readFileSync(raw);
   const said = new Int16Array(buf.length / 2);
   for (let i = 0; i < said.length; i++) said[i] = buf.readInt16LE(i * 2);
@@ -143,7 +144,7 @@ for (const f of fs.readdirSync(OUT)) if (f.endsWith(".snd")) fs.rmSync(path.join
 
 fs.writeFileSync(path.join(OUT, "static-0.snd"), bytes(hiss(CHUNK / RATE, 99)));
 writeChunks("bach", tune(CHUNK / RATE * 2), 2);
-writeChunks("lost-dog", voice("This is the Regional Service. Mrs Pell has lost a small terrier called Nell. If you see her, telephone the station.", CHUNK / RATE * 2), 2);
+writeChunks("lost-dog", voice("lost-dog.mp3", CHUNK / RATE * 2), 2);
 fs.writeFileSync(path.join(OUT, "dead-air-0.snd"), bytes(room(CHUNK / RATE)));
 
 const files = fs.readdirSync(OUT).filter((f) => f.endsWith(".snd"));
