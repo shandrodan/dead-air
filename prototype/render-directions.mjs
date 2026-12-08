@@ -156,7 +156,7 @@ function shipsBack() {
     text("n", STATION.name, "large", "#FFFFFFFF", 66, 24),
     text("cue", STATION.cue, "small", "#777777FF", 12, 44),
     ...backSignal(112, 44),
-    text("foot", "TURN: TUNE   OK: VOLUME", "small", "#666666FF", 8, 64),
+    text("foot", "TURN: TUNE", "small", "#666666FF", 8, 64),
   ];
 }
 

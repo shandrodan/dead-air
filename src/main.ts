@@ -177,7 +177,7 @@ function backFrame(step: number, muted: boolean): Element[] {
       text("cue", on.cue, "small", GREY, 13, 44),
     );
     for (let i = 0; i < 5; i++) nodes.push(rect(`bd${i}`, 116 + i * 5, 44, 3, 3, i === 4 ? WHITE : "#AAAAAAFF"));
-    nodes.push(text("bfoot", "TURN: TUNE   OK: VOLUME", "small", "#666666FF", 8, 64));
+    nodes.push(text("bfoot", "TURN: TUNE", "small", "#666666FF", 8, 64));
   } else {
     nodes.push(
       text("bse", "SEARCHING", "bold", WHITE, 8, 22),
